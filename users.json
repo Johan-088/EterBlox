@@ -1,0 +1,22 @@
+[
+  {
+    "username": "Eternal_YT",
+    "password": "e42d98fe06fe2b368f0840aeb1d64a983917d1c3b89cd8c219786d6875400e11",
+    "avatar": "roblox-bacon-hair.glb",
+    "robux": 500,
+    "tickets": 50,
+    "friends": [
+      "Ddk"
+    ],
+    "createdAt": "2026-08-22T15:47:57.258Z"
+  },
+  {
+    "username": "Ddk",
+    "password": "5c5c393851637c08af631be0ecec16165d838bf7570ef83bdc017154f9fd5b53",
+    "avatar": "Roblox-bacon-hair-girl.glb",
+    "robux": 500,
+    "tickets": 50,
+    "friends": [],
+    "createdAt": "2026-08-22T16:48:01.450Z"
+  }
+]
