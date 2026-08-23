@@ -1,19 +1,15 @@
 const express = require("express");
-const https = require("https");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
 const app = express();
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
 
 const USERS_FILE = path.join(ROOT, "users.json");
 const ASSETS_DIR = path.join(ROOT, "assets");
-
-const CERT_FILE = path.join(ROOT, "localhost+1.pem");
-const KEY_FILE = path.join(ROOT, "localhost+1-key.pem");
 
 const VALID_AVATARS = [
     "roblox-bacon-hair.glb",
@@ -747,78 +743,34 @@ app.use("/api", (req, res) => {
 
 
 // =========================
-// START
+// START SERVER
 // =========================
-
-function startServer() {
-
-    if (!fs.existsSync(CERT_FILE)) {
-
-        console.error(
-            "❌ لم يتم العثور على:",
-            CERT_FILE
-        );
-
-        return;
-    }
-
-
-    if (!fs.existsSync(KEY_FILE)) {
-
-        console.error(
-            "❌ لم يتم العثور على:",
-            KEY_FILE
-        );
-
-        return;
-    }
-
-
-    const options = {
-
-        key: fs.readFileSync(
-            KEY_FILE
-        ),
-
-        cert: fs.readFileSync(
-            CERT_FILE
-        )
-    };
-
-
-    https
-        .createServer(
-            options,
-            app
-        )
-        .listen(
-            PORT,
-            "0.0.0.0",
-            () => {
-
-                console.log("");
-                console.log(
-                    "================================"
-                );
-                console.log(
-                    "       EterBLox ONLINE"
-                );
-                console.log(
-                    "================================"
-                );
-                console.log(
-                    "https://localhost:" + PORT
-                );
-                console.log(
-                    "================================"
-                );
-                console.log("");
-
-            }
-        );
-}
-
 
 createUsersFile();
 
-startServer();
+app.listen(
+    PORT,
+    "0.0.0.0",
+    () => {
+
+        console.log("");
+        console.log(
+            "================================"
+        );
+        console.log(
+            "       EterBLox ONLINE"
+        );
+        console.log(
+            "================================"
+        );
+        console.log(
+            "Port:",
+            PORT
+        );
+        console.log(
+            "================================"
+        );
+        console.log("");
+
+    }
+);
